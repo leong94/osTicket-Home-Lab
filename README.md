@@ -10,10 +10,10 @@ A hands-on IT help desk simulation lab built using virtualization. This project 
 
 * [Lab Overview](#lab-overview)
 * [Environment Setup](#environment-setup)
-* [Part 1: Windows Server & Domain Controller Setup](#part-1-windows-server--domain-controller-setup)
-* [Part 2: Client VM Setup](#part-2-client-vm-setup)
-* [Part 3: osTicket Installation & Configuration](#part-3-osticket-installation--configuration)
-* [Part 4: Help Desk Ticket Simulation](#part-4-help-desk-ticket-simulation)
+* [Part 1: Windows Server & Domain Controller Setup](#part-1--windows-server--domain-controller-setup)
+* [Part 2: Client VM Setup](#part-2--client-vm-setup)
+* [Part 3: osTicket Installation & Configuration](#part-3--osticket-installation--configuration)
+* [Part 4: Help Desk Ticket Simulation](#part-4--help-desk-ticket-simulation)
 * [Skills Demonstrated](#skills-demonstrated)
 
 
