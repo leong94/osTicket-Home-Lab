@@ -97,10 +97,10 @@ Both VMs are connected on an internal/host-only network so they can communicate 
 
 ## Part 3 – osTicket Installation & Configuration
 
-1. Installed XAMPP on the Domain Controller to provide the Apache web server and MySQL database environment.
-2. Manually enabled required extensions (intl, gd, gettext) in the php.ini file to meet osTicket system requirements.
-3. Created a dedicated database (osticket_db) via phpMyAdmin and configured administrative privileges.
-4. Configured the osTicket web files and established the link to the database using the ost-config.php file.
+1. Installed XAMPP on the Domain Controller to to host the ticketing platform and its database.
+2. Modified the php.ini configuration to enable the necessary extensions for osTicket to run.
+3. Created the back-end database (osticket_db) and configured administrative access.
+4. Deployed the osTicket files and completed the web-based installation wizard.
 
    <img width="530" height="286" alt="image" src="https://github.com/user-attachments/assets/3fde008b-9557-4b48-b4de-23ae9e94b194" />
 
