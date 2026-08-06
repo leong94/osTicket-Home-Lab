@@ -12,8 +12,9 @@ A hands-on IT help desk simulation lab built using virtualization. This project 
 * [Environment Setup](#environment-setup)
 * [Part 1: Windows Server & Domain Controller Setup](#part-1--windows-server--domain-controller-setup)
 * [Part 2: Client VM Setup](#part-2--client-vm-setup)
-* [Part 3: osTicket Installation & Configuration](#part-3--osticket-installation--configuration)
-* [Part 4: Help Desk Ticket Simulation](#part-4--help-desk-ticket-simulation)
+* [Part 3: Organizational Units, Groups, Permissions & Group Policy](#part-3--organizational-units-groups-permissions--group-policy)
+* [Part 4: osTicket Installation & Configuration](#part-4--osticket-installation--configuration)
+* [Part 5: Help Desk Ticket Simulation](#part-5--help-desk-ticket-simulation)
 * [Skills Demonstrated](#skills-demonstrated)
 
 
@@ -94,8 +95,38 @@ Both VMs are connected on an internal/host-only network so they can communicate 
 
 ---
 
+## Part 3 – Organizational Units, Groups, Permissions & Group Policy
+ 
+Built out the domain with real-world AD administration practices: OU structure, group-based access control, NTFS permissions on a shared resource, and a Group Policy Object.
+ 
+**OU Structure:** Created a top-level OU (`MyLab-HQ`) with sub-OUs nested inside for organization:
+ 
+```
+mylab.local
+└── MyLab-HQ
+    ├── Users
+    ├── Computers
+    ├── Groups
+    └── IT
+```
+ 
+**Test Users** — created in `MyLab-HQ\Users`: `jdoe` (John Doe), `jsmith` (John Smith), `tlee` (Tom Lee), `mbrown` (Mike Brown)
+ 
+**Security Group:** Created `IT-Support` (Global, Security) in `MyLab-HQ\Groups` and added `jdoe` and `tlee` as members — permissioning the group instead of individual users.
+ 
+**Shared Folder & NTFS Permissions:** Created `C:\Shares\IT-Docs` on `DC01`, shared it with `Everyone: Read` at the share level, then locked it down on the **Security (NTFS)** tab — granted `IT-Support` **Modify** and removed the default `Users` group. Verified by logging into the client as `mbrown` (access denied) and as `jdoe` (access granted).
+ 
+**Group Policy Object:** Created `IT-Desktop-Lockdown`, linked to `MyLab-HQ`, under:
+```
+User Configuration → Administrative Templates → Desktop → Desktop → Desktop Wallpaper
+```
+Set to Enabled with a specified wallpaper path. Verified with `gpupdate /force` on the client — background changed and the option to change it was greyed out.
+ 
+**Why it matters:** GPOs link to OUs, so the OU structure is a prerequisite. Group-based permissions scale better than per-user permissions. Keeping share permissions loose and letting NTFS do the real restricting is standard practice.
 
-## Part 3 – osTicket Installation & Configuration
+
+
+## Part 4 – osTicket Installation & Configuration
 
 1. Installed XAMPP on the Domain Controller to to host the ticketing platform and its database.
 2. Modified the php.ini configuration to enable the necessary extensions for osTicket to run.
@@ -107,7 +138,7 @@ Both VMs are connected on an internal/host-only network so they can communicate 
 
 ---
 
-## Part 4 – Help Desk Ticket Simulation
+## Part 5 – Help Desk Ticket Simulation
 
 
 
@@ -144,7 +175,9 @@ User John Doe (`jdoe`) reported that he cant remember his account details and is
 6. User successfully logged in and set a new password
 
 **Ticket Status:** ✅ Resolved
+
 <img width="493" height="346" alt="image" src="https://github.com/user-attachments/assets/773405f8-3b98-475f-9364-027c907b3536" />
+
 
 <img width="618" height="223" alt="image" src="https://github.com/user-attachments/assets/88015b38-020b-4fe6-bdf1-d0a6c5dbbc9a" />
 
@@ -160,4 +193,8 @@ User John Doe (`jdoe`) reported that he cant remember his account details and is
 - Domain user and OU management
 - Joining a client workstation to a domain
 - Password reset and account management in ADUC
+- Organizational Unit (OU) design and nesting
+- Security group creation and group-based access control
+- NTFS and share-level permission configuration
+- Group Policy Object (GPO) creation, linking, and configuration
 - Help desk ticket intake, troubleshooting, and resolution
