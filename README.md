@@ -1,8 +1,8 @@
-# osTicket-Home-Lab
+# IT-Help-Desk-Home-Lab
 
 🖥️ **Help Desk Home Lab**
 
-A hands-on IT help desk simulation lab built using virtualization. This project demonstrates core help desk skills including setting up a Windows Server domain environment, managing Active Directory users, and resolving support tickets.
+A hands-on IT help desk simulation lab built using virtualization. This project demonstrates core help desk skills including setting up a Windows Server domain environment, managing Active Directory (users, OUs, groups, GPOs, and permissions), and resolving support tickets.
 
 ---
 
